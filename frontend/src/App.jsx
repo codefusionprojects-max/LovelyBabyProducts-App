@@ -1,6 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1'
+const ASSET_BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+const API_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, '')
+
+function publicAsset(path) {
+  return `${ASSET_BASE}${path.startsWith('/') ? path : `/${path}`}`
+}
+
+function imageSource(item) {
+  if (typeof item === 'string') {
+    if (/^https?:\/\//i.test(item)) return item
+    if (item.startsWith('/api/v1/')) return `${API_ORIGIN}${item}`
+    if (item.startsWith('/')) return publicAsset(item)
+    return item === 'official-logo'
+      ? publicAsset('/lovely-baby-logo.png')
+      : publicAsset(`/media/${item}.jpg`)
+  }
+  if (item?.url) {
+    return imageSource(item.url)
+  }
+  return ''
+}
 
 const paths = {
   arrow: (
@@ -150,8 +171,8 @@ function Photo({ name, alt, className = '', eager = false }) {
     <img
       src={
         name === 'official-logo'
-          ? '/Lovely%20Baby%20Products%20Badge%20(1).png'
-          : `/media/${name}.jpg`
+          ? publicAsset('/lovely-baby-logo.png')
+          : publicAsset(`/media/${name}.jpg`)
       }
       alt={alt}
       className={className}
@@ -1113,16 +1134,6 @@ function Dialog({ title, onClose, children, wide }) {
   )
 }
 
-function imageSource(item) {
-  if (typeof item === 'string') {
-    if (/^(https?:|\/)/i.test(item)) return item
-    return item === 'official-logo'
-      ? '/Lovely%20Baby%20Products%20Badge%20(1).png'
-      : `/media/${item}.jpg`
-  }
-  return item?.url || ''
-}
-
 function ProductGallery({ product }) {
   const [active, setActive] = useState(0)
   const [fullscreen, setFullscreen] = useState(false)
@@ -1162,7 +1173,7 @@ function ProductGallery({ product }) {
         </div>
         <div className="group relative order-1 overflow-hidden rounded-[1.35rem] border border-[#eadfe5] bg-[#faf7f8] md:order-2">
           <img
-            src={mainFailed ? '/Lovely%20Baby%20Products%20Badge%20(1).png' : imageSource(current)}
+            src={mainFailed ? publicAsset('/lovely-baby-logo.png') : imageSource(current)}
             alt={product.name}
             className="aspect-[1.08] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] md:aspect-[.96]"
             onError={() => setMainFailed(true)}
@@ -1211,7 +1222,7 @@ function ProductGallery({ product }) {
             </>
           )}
           <img
-            src={mainFailed ? '/Lovely%20Baby%20Products%20Badge%20(1).png' : imageSource(current)}
+            src={mainFailed ? publicAsset('/lovely-baby-logo.png') : imageSource(current)}
             alt={product.name}
             className="max-h-[88vh] max-w-[92vw] rounded-xl object-contain"
             onError={() => setMainFailed(true)}
@@ -2341,7 +2352,7 @@ export default function App() {
                   {heroSlides.map((slide, index) => (
                     <img
                       key={slide.name}
-                      src={`/media/${slide.name}.jpg`}
+                      src={publicAsset(`/media/${slide.name}.jpg`)}
                       alt={slide.alt}
                       className={`absolute inset-0 h-full w-full object-cover ${slide.position} transition-all duration-700 ease-out ${
                         index === heroIndex
