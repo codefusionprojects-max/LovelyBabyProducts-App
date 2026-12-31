@@ -373,33 +373,36 @@ const heroSlides = [
 
 const promos = [
   {
-    title: '25+ Years of Legacy',
-    text: 'Trusted manufacturing since 2000.',
-    icon: 'award',
-    image: 'workshop',
-    link: '/about',
-    bg: 'bg-[#fcecf2]',
-    ink: 'text-berry',
-    position: 'object-[58%_center]',
-  },
-  {
-    title: 'Made in India',
-    text: 'Proudly manufacturing for growing families.',
-    icon: 'flag',
+    eyebrow: 'First rides',
+    title: 'Baby Tricycles',
+    text: 'Stable first rides with colourful, child-friendly designs.',
+    icon: 'truck',
     image: 'tricycle',
-    link: '/about',
-    bg: 'bg-[#eaf6ff]',
-    ink: 'text-[#12648d]',
+    link: '/shop/tricycles',
+    bg: 'bg-[#fdf0f4]',
+    ink: 'text-[#a80b55]',
     position: 'object-[68%_center]',
   },
   {
-    title: 'Partner With Us',
-    text: 'Wholesale & distribution opportunities.',
+    eyebrow: 'Peaceful rest',
+    title: 'Baby Cradles',
+    text: 'Gentle cradle designs for calm, comfortable little moments.',
+    icon: 'sparkle',
+    image: 'cradle',
+    link: '/shop/cradles',
+    bg: 'bg-[#edf6fb]',
+    ink: 'text-[#17698b]',
+    position: 'object-center',
+  },
+  {
+    eyebrow: 'Big imagination',
+    title: 'Kids Ride-Ons',
+    text: 'Bright ride-ons for movement, discovery and everyday play.',
     icon: 'shop',
     image: 'ride-on',
-    link: '/wholesale',
-    bg: 'bg-[#fff3d7]',
-    ink: 'text-[#835309]',
+    link: '/shop/ride-ons',
+    bg: 'bg-[#fff5df]',
+    ink: 'text-[#8a5a12]',
     position: 'object-[62%_center]',
   },
 ]
@@ -2532,6 +2535,9 @@ export default function App() {
                     <span className={`${promo.ink} mb-3 grid size-9 place-items-center rounded-xl bg-white/90 shadow-sm transition duration-300 group-hover:scale-105 group-hover:rotate-3`}>
                       <Icon name={promo.icon} size={18} />
                     </span>
+                    <p className={`mb-1.5 text-[10px] font-bold tracking-[0.16em] uppercase ${promo.ink}`}>
+                      {promo.eyebrow}
+                    </p>
                     <h2 className="font-heading text-[17px] leading-tight font-bold transition duration-300 group-hover:translate-x-1 sm:text-[19px]">
                       {promo.title}
                     </h2>
