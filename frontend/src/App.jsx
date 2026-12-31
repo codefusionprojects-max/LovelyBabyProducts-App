@@ -337,21 +337,37 @@ const heroSlides = [
     name: 'hero',
     alt: 'Indian toddler riding a pink tricycle with their parents in a sunny garden',
     position: 'object-[82%_center]',
+    kicker: 'Made in India since 2000',
+    title: 'Little Wheels.',
+    highlight: 'Big Adventures.',
+    copy: 'Discover thoughtfully designed baby products that bring joy to every childhood journey.',
   },
   {
     name: 'tricycle',
     alt: 'Colorful Lovely Baby tricycle designed for children',
     position: 'object-center',
+    kicker: 'First rides, made joyful',
+    title: 'Ride With.',
+    highlight: 'Confidence.',
+    copy: 'Stable, colourful tricycles created for safe first adventures and everyday outdoor play.',
   },
   {
     name: 'cradle',
     alt: 'Lovely Baby cradle for infants',
     position: 'object-center',
+    kicker: 'Comfort for little dreamers',
+    title: 'Peaceful Moments.',
+    highlight: 'Gentle Dreams.',
+    copy: 'Calm, comfortable cradle designs that help little ones rest and recharge.',
   },
   {
     name: 'ride-on',
     alt: 'Children’s ride-on toy by Lovely Baby Products',
     position: 'object-center',
+    kicker: 'Move, imagine, explore',
+    title: 'Small Riders.',
+    highlight: 'Big Imagination.',
+    copy: 'Bright ride-ons that turn everyday play into a world of fun and discovery.',
   },
 ]
 
@@ -466,21 +482,118 @@ function Heading({ label, title, copy }) {
   )
 }
 
-function PageIntro({ label, title, copy }) {
+function PageIntro({ label, title, copy, image = 'tricycle', tone = 'petal' }) {
+  const tones = {
+    petal: 'bg-[linear-gradient(135deg,#fffafb_0%,#fcecf2_100%)]',
+    blue: 'bg-[linear-gradient(135deg,#f6fbff_0%,#edf6fb_100%)]',
+    gold: 'bg-[linear-gradient(135deg,#fffaf0_0%,#fff0cd_100%)]',
+    green: 'bg-[linear-gradient(135deg,#f7faf4_0%,#edf4e8_100%)]',
+  }
   return (
-    <div className="bg-petal py-10 sm:py-13">
-      <div className={wrap}>
-        <a
-          href={href('/')}
-          className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-berry"
-        >
-          <Icon name="left" size={16} /> Home
-        </a>
-        <Kicker>{label}</Kicker>
-        <h1 className="mt-3 text-4xl font-bold tracking-tighter sm:text-6xl">{title}</h1>
-        <p className="mt-4 max-w-2xl leading-7 text-muted">{copy}</p>
+    <div className={`${tones[tone] || tones.petal} py-5 sm:py-7 lg:py-9`}>
+      <div className={`${wrap} overflow-hidden rounded-[1.75rem] border border-white/80 bg-white/55 shadow-[0_18px_50px_rgba(66,38,55,.07)] backdrop-blur`}>
+        <div className="grid min-h-72 items-stretch lg:grid-cols-[58%_42%]">
+          <div className="flex flex-col justify-center px-5 py-8 sm:px-9 lg:px-12">
+            <a
+              href={href('/')}
+              className="mb-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-muted hover:text-berry"
+            >
+              <Icon name="left" size={16} /> Home
+            </a>
+            <Kicker>{label}</Kicker>
+            <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-[-.055em] sm:text-5xl lg:text-6xl">{title}</h1>
+            <p className="mt-4 max-w-xl leading-7 text-muted">{copy}</p>
+          </div>
+          <div className="relative min-h-64 overflow-hidden lg:min-h-full">
+            <Photo
+              name={image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              eager
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.42),transparent_35%),linear-gradient(0deg,rgba(36,29,41,.10),transparent_45%)]" />
+          </div>
+        </div>
       </div>
     </div>
+  )
+}
+
+function LargeProductBanner({ mode = 'home' }) {
+  const variants = {
+    home: {
+      image: 'ride-on',
+      kicker: 'For everyday little adventures',
+      title: 'A bright start to every ride.',
+      copy: 'Explore stable, playful ride-ons designed for safe movement and hours of imagination.',
+      link: '/shop/ride-ons',
+      action: 'Explore Ride-Ons',
+      tone: 'bg-[linear-gradient(135deg,#9b174f_0%,#c00860_58%,#eb6a9d_100%)]',
+    },
+    shop: {
+      image: 'tricycle',
+      kicker: 'Save on their next favourite',
+      title: 'Made for first adventures.',
+      copy: 'Discover colourful tricycles with comfortable seats and child-friendly control.',
+      link: '/shop/tricycles',
+      action: 'Shop Tricycles',
+      tone: 'bg-[linear-gradient(135deg,#2a6078_0%,#3d839f_58%,#86b9cc_100%)]',
+    },
+  }
+  const item = variants[mode] || variants.home
+  return (
+    <section className={`${wrap} pb-12 lg:pb-16`}>
+      <div className={`${item.tone} relative grid min-h-82 overflow-hidden rounded-[1.75rem] text-white shadow-[0_20px_50px_rgba(66,38,55,.16)] md:grid-cols-[58%_42%]`}>
+        <div className="relative z-10 flex flex-col items-start justify-center px-6 py-10 sm:px-10 lg:px-12">
+          <span className="rounded-full border border-white/35 bg-white/12 px-3 py-2 text-xs font-bold tracking-[0.14em] uppercase backdrop-blur">
+            {item.kicker}
+          </span>
+          <h2 className="mt-5 max-w-xl font-heading text-3xl font-bold leading-[1.08] tracking-[-.045em] sm:text-5xl">
+            {item.title}
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-white/85 sm:text-base">{item.copy}</p>
+          <a
+            href={href(item.link)}
+            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-berry shadow-[0_10px_24px_rgba(36,29,41,.16)] transition hover:-translate-y-0.5 hover:bg-[#fff5f8]"
+          >
+            {item.action} <Icon name="arrow" size={17} />
+          </a>
+        </div>
+        <div className="relative min-h-72 overflow-hidden md:min-h-full">
+          <Photo name={item.image} alt="" className="absolute inset-0 h-full w-full object-cover" eager />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(70,17,48,.42),transparent_35%),linear-gradient(0deg,rgba(36,29,41,.12),transparent_50%)]" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function MiniProductBanner({ page }) {
+  const configs = {
+    shop: { image: 'tricycle', kicker: 'Collection highlight', title: 'Find their first favourite', copy: 'Comfortable, colourful tricycles for new riders.', link: '/shop/tricycles', action: 'Shop Tricycles' },
+    product: { image: 'cradle', kicker: 'Restful little moments', title: 'Comfort that feels just right', copy: 'Explore calm cradle designs for peaceful naps.', link: '/shop/cradles', action: 'View Cradles' },
+    about: { image: 'workshop', kicker: 'Made since 2000', title: '25+ years of trusted craft', copy: 'Discover the people and purpose behind every product.', link: '/about', action: 'Our Story' },
+    wholesale: { image: 'ride-on', kicker: 'Grow together', title: 'Partner with Lovely Baby', copy: 'Trade pricing, catalogue access and distribution support.', link: '/wholesale/dealer', action: 'Become a Dealer' },
+    contact: { image: 'sage', kicker: 'We are happy to help', title: 'Questions, orders or partnerships?', copy: 'Speak with the Lovely Baby Products team.', link: '/contact', action: 'Contact Us' },
+  }
+  const item = configs[page] || configs.shop
+  return (
+    <section className={`${wrap} pb-8 lg:pb-10`}>
+      <a
+        href={href(item.link)}
+        className="group grid overflow-hidden rounded-2xl border border-[#eadfe5] bg-[#fffafa] shadow-[0_10px_30px_rgba(66,38,55,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(66,38,55,.12)] sm:grid-cols-[180px_1fr]"
+      >
+        <Photo name={item.image} alt="" className="h-36 w-full object-cover sm:h-full" />
+        <div className="flex flex-col items-start justify-center px-5 py-5 sm:px-7">
+          <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">{item.kicker}</p>
+          <h2 className="mt-1.5 font-heading text-xl font-bold tracking-tight sm:text-2xl">{item.title}</h2>
+          <p className="mt-1.5 text-sm leading-6 text-muted">{item.copy}</p>
+          <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-berry">
+            {item.action} <span className="transition-transform group-hover:translate-x-1">→</span>
+          </span>
+        </div>
+      </a>
+    </section>
   )
 }
 
@@ -2328,16 +2441,15 @@ export default function App() {
                     <span className="grid size-6 place-items-center rounded-full bg-petal">
                       <Icon name="award" size={15} />
                     </span>
-                    Made in India since 2000
+                    {heroSlides[heroIndex].kicker}
                   </span>
                   <h1 className="mt-5 text-[clamp(2.35rem,4.85vw,4.5rem)] leading-[1.02] font-bold tracking-[-.06em]">
-                    Little Wheels.
+                    {heroSlides[heroIndex].title}
                     <br />
-                    <span className="text-brand-text">Big Adventures.</span>
+                    <span className="text-brand-text">{heroSlides[heroIndex].highlight}</span>
                   </h1>
                   <p className="mt-5 max-w-105 text-base leading-7 text-muted sm:text-lg">
-                    Discover thoughtfully designed baby products that bring joy to every childhood
-                    journey.
+                    {heroSlides[heroIndex].copy}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-2.5 sm:gap-3">
                     <a href={href('/shop')} className={`${primary} min-h-13! px-5! shadow-[0_10px_24px_rgba(192,8,96,.18)] transition hover:-translate-y-0.5`}>
@@ -2496,6 +2608,7 @@ export default function App() {
               </div>
             </section>
 
+            <LargeProductBanner mode="home" />
             <Story home />
             <Features />
             <Wholesale home />
@@ -2560,7 +2673,10 @@ export default function App() {
               label="The Lovely collection"
               title={currentCategory?.title || 'Shop All Products'}
               copy="Discover baby tricycles, cradles and ride-ons for every little journey."
+              image={currentCategory?.image || 'tricycle'}
+              tone={currentCategory?.slug === 'cradles' ? 'blue' : currentCategory?.slug === 'ride-ons' ? 'gold' : 'green'}
             />
+            <LargeProductBanner mode="shop" />
             <section className={`${wrap} py-7 sm:py-9 lg:py-12`}>
               <div className="mb-6 rounded-2xl border border-[#eee3e8] bg-[#fffdfd] p-3 shadow-[0_8px_26px_rgba(66,38,55,.045)] sm:p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -2685,6 +2801,8 @@ export default function App() {
                     : 'Trade Partnerships'
               }
               copy="Explore opportunities to stock Lovely Baby Products and grow your business."
+              image="ride-on"
+              tone="gold"
             />
             <Wholesale mode={sub} />
           </>
@@ -2696,6 +2814,8 @@ export default function App() {
               label="Get in touch"
               title="Contact Us"
               copy="Have a product question or want to discuss a business partnership? Start here."
+              image="sage"
+              tone="blue"
             />
             <section className={`${wrap} grid gap-7 py-10 lg:grid-cols-[.8fr_1.2fr] lg:py-15`}>
               <div className="rounded-2xl bg-petal p-6 sm:p-8">
@@ -3090,6 +3210,7 @@ export default function App() {
             copy="Return home to explore the Lovely Baby collection."
           />
         )}
+        {page && <MiniProductBanner page={page} />}
       </main>
 
       <footer>
